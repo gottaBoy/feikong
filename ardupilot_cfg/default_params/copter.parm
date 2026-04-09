@@ -1,0 +1,45 @@
+# ArduPilot SITL parameters for Cinewhoop simulation
+
+# Frame type: quad (X configuration)
+FRAME_CLASS         1
+FRAME_TYPE          1
+
+# EKF3: use only 1 IMU lane
+EK3_IMU_MASK        1
+INS_USE2            0
+INS_USE3            0
+INS_GYR_CAL         0
+
+# EKF3 sources — use correct enum values!
+# SourceXY:  0=None, 3=GPS, 4=Beacon, 6=ExternalNav
+# SourceZ:   0=None, 1=Baro, 2=Rangefinder, 3=GPS, 6=ExternalNav
+# SourceYaw: 0=None, 1=Compass, 2=GPS, 3=GPSCompassFallback, 8=GSF
+EK3_SRC1_POSXY      3
+EK3_SRC1_POSZ       1
+EK3_SRC1_VELXY      3
+EK3_SRC1_VELZ       3
+EK3_SRC1_YAW        1
+
+# Speed limits (indoor-safe, cm/s)
+WPNAV_SPEED        300
+WPNAV_SPEED_UP     150
+WPNAV_SPEED_DN     100
+WPNAV_ACCEL        100
+LOIT_SPEED         300
+LOIT_ACC_MAX       250
+PILOT_SPEED_UP     150
+PILOT_SPEED_DN     100
+
+# Home position (Shanghai warehouse)
+SIM_OPOS_LAT       31.2304
+SIM_OPOS_LNG       121.4737
+SIM_OPOS_ALT       0
+SIM_OPOS_HDG       0
+
+# Disable failsafes for SITL
+FS_THR_ENABLE       0
+FS_BATT_ENABLE      0
+FS_GCS_ENABLE       0
+BATT_FS_LOW_ACT     0
+BATT_FS_CRT_ACT     0
+BATT_MONITOR        0

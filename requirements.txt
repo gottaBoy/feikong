@@ -1,0 +1,22 @@
+# Core (ArduPilot)
+pymavlink>=2.4.0
+MAVProxy>=1.8.0
+
+# Vision
+ultralytics>=8.0.0
+paddleocr>=2.7.0
+paddlepaddle>=2.5.0
+opencv-python-headless>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# Infrastructure
+PyYAML>=6.0
+aiohttp>=3.9.0
+
+# Testing
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+
+# Optional: PX4 backend (uncomment if using MAVSDK)
+# mavsdk>=2.0.0

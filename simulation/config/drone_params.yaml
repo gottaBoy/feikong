@@ -1,0 +1,40 @@
+drone:
+  type: "cinewhoop_3inch"
+  frame_size: 0.15       # 3-inch prop-to-prop (meters)
+  weight: 0.25           # kg (with camera)
+  max_speed: 5.0         # m/s
+  max_altitude: 9.0      # meters (crane rail height - 1m buffer)
+  min_altitude: 1.5      # meters
+  hover_accuracy: 0.3    # meters
+
+camera:
+  fov_h: 120             # degrees (wide-angle)
+  fov_v: 90
+  resolution_w: 3840     # 4K
+  resolution_h: 2160
+  fps: 30
+  min_focus_distance: 0.3  # meters
+
+safety:
+  min_crane_distance: 5.0       # meters from moving crane
+  min_wire_distance: 2.0        # meters from steel wire
+  max_altitude: 9.0             # must stay below crane rail
+  geofence_margin: 1.0          # meters inside warehouse walls
+  low_battery_threshold: 20     # percent
+  critical_battery_threshold: 10
+
+orbit:
+  radius: 2.5             # meters from coil center
+  num_waypoints: 4         # photo positions around coil
+  altitude_offset: 0.0     # relative to coil center height
+  hover_time: 2.0          # seconds at each waypoint for photo
+  approach_speed: 2.0      # m/s when approaching target
+  orbit_speed: 1.0         # m/s during orbit
+
+battery:
+  capacity_wh: 22.2        # typical 3-inch 4S 550mAh
+  flight_power_w: 45.0     # cruise power
+  hover_power_w: 50.0
+  charge_rate_w: 22.2      # 1C charge = full in 60 min
+  charge_time_min: 60
+  usable_percent: 80       # 100% -> 20% threshold

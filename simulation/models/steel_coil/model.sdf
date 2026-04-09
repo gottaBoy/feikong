@@ -1,0 +1,80 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="steel_coil">
+    <static>false</static>
+    <link name="coil_body">
+      <pose>0 0 0 0 0 0</pose>
+
+      <inertial>
+        <mass>5000</mass>
+        <inertia>
+          <ixx>520</ixx><iyy>520</iyy><izz>900</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>0.6</radius>
+            <length>0.8</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode><mu>0.8</mu><mu2>0.8</mu2></ode>
+          </friction>
+        </surface>
+      </collision>
+
+      <!-- Side surface (cylindrical shell) — displays coil number texture -->
+      <visual name="side_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.6</radius>
+            <length>0.8</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.6 0.6 0.65 1</ambient>
+          <diffuse>0.7 0.7 0.72 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+          <script>
+            <uri>model://coil_textures/SG240101.png</uri>
+            <name>coil_side_tex</name>
+          </script>
+        </material>
+      </visual>
+
+      <!-- Top face -->
+      <visual name="top_visual">
+        <pose>0 0 0.4 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.6</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.55 0.55 0.6 1</ambient>
+          <diffuse>0.65 0.65 0.68 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Inner hole (visual only, smaller cylinder) -->
+      <visual name="inner_hole">
+        <geometry>
+          <cylinder>
+            <radius>0.25</radius>
+            <length>0.82</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+        </material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>

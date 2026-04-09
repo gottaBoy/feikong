@@ -1,0 +1,54 @@
+warehouse:
+  length: 50.0   # X-axis (meters)
+  width: 30.0    # Y-axis (meters)
+  height: 12.0   # Z-axis (meters)
+  wall_thickness: 0.3
+
+crane_rails:
+  height: 10.0
+  count: 3
+  y_positions: [5.0, 15.0, 25.0]
+
+lighting:
+  ambient: [0.3, 0.3, 0.3, 1.0]
+  overhead_count: 6
+  overhead_intensity: 0.8
+
+stacking_yards:
+  rows: 2
+  yards_per_row: 6
+  layers: 3
+  coil_diameter: 1.2
+  coil_height: 0.8
+  yard_spacing_x: 3.5
+  yard_spacing_y: 4.0
+  row_offset_y: [7.0, 20.0]
+  start_x: 5.0
+  layout:
+    - row: A
+      y: 7.0
+      yards:
+        - {id: "A01", x: 5.0,  layers: 3}
+        - {id: "A02", x: 8.5,  layers: 3}
+        - {id: "A03", x: 12.0, layers: 2}
+        - {id: "A04", x: 15.5, layers: 3}
+        - {id: "A05", x: 19.0, layers: 1}
+        - {id: "A06", x: 22.5, layers: 3}
+    - row: B
+      y: 20.0
+      yards:
+        - {id: "B01", x: 5.0,  layers: 3}
+        - {id: "B02", x: 8.5,  layers: 2}
+        - {id: "B03", x: 12.0, layers: 3}
+        - {id: "B04", x: 15.5, layers: 3}
+        - {id: "B05", x: 19.0, layers: 2}
+        - {id: "B06", x: 22.5, layers: 1}
+
+drone_standby:
+  positions:
+    - {id: "pad1", x: 1.0, y: 1.0, z: 0.5}
+    - {id: "pad2", x: 1.0, y: 3.0, z: 0.5}
+    - {id: "pad3", x: 1.0, y: 5.0, z: 0.5}
+    - {id: "pad4", x: 48.0, y: 1.0, z: 0.5}
+    - {id: "pad5", x: 48.0, y: 3.0, z: 0.5}
+    - {id: "pad6", x: 48.0, y: 5.0, z: 0.5}

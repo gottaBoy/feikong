@@ -1,0 +1,22 @@
+# Gazebo-ArduPilot bridge parameters (iris model)
+# These override defaults when connecting SITL to Gazebo Classic 11
+
+SIM_SPEEDUP     1
+
+# JSON backend for Gazebo
+SIM_JSON_ENABLE 1
+SIM_JSON_MASTER 127.0.0.1
+
+# Compass
+COMPASS_DEV_ID  0
+COMPASS_USE     0
+
+# EKF
+EK3_ENABLE      1
+EK2_ENABLE      0
+
+# Home location (inside warehouse, near pad1)
+SIM_OPOS_LAT    31.2304    # Shanghai approximate
+SIM_OPOS_LNG    121.4737
+SIM_OPOS_ALT    0
+SIM_OPOS_HDG    0

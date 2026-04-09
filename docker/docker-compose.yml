@@ -1,0 +1,72 @@
+# ============================================================
+#  Feikong 仿真环境 Docker Compose
+#
+#  两种模式:
+#    macOS / 无 GPU:   docker-compose up -d
+#    Linux + GPU:      docker-compose --profile gpu up -d
+# ============================================================
+
+services:
+
+  # ── headless: SITL + ROS2 (默认, 所有平台) ──────────────
+  feikong-sim:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: headless
+    container_name: feikong-sim
+    privileged: true
+    network_mode: host
+    environment:
+      - PYTHONPATH=/feikong/src
+    volumes:
+      - ..:/feikong:rw
+    stdin_open: true
+    tty: true
+    command: >
+      bash -c "
+        source /opt/ros/humble/setup.bash &&
+        echo '=== Feikong Sim Environment Ready ===' &&
+        echo 'Mode: headless (SITL + ROS2, no Gazebo)' &&
+        echo 'Run: bash scripts/run_single_test.sh' &&
+        /bin/bash
+      "
+
+  # ── gazebo: SITL + ROS2 + Gazebo (Linux + NVIDIA GPU) ──
+  feikong-gazebo:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: gazebo
+    container_name: feikong-gazebo
+    profiles:
+      - gpu
+    privileged: true
+    network_mode: host
+    environment:
+      - PYTHONPATH=/feikong/src
+      - DISPLAY=${DISPLAY:-:0}
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - GAZEBO_MODEL_PATH=/feikong/simulation/models
+      - GAZEBO_PLUGIN_PATH=/feikong/simulation/plugins
+    volumes:
+      - ..:/feikong:rw
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    stdin_open: true
+    tty: true
+    command: >
+      bash -c "
+        source /opt/ros/humble/setup.bash &&
+        echo '=== Feikong Sim Environment Ready ===' &&
+        echo 'Mode: Gazebo + GPU (full visual simulation)' &&
+        echo 'Run: bash scripts/run_full_sim.sh 6 3' &&
+        /bin/bash
+      "
